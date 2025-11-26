@@ -1,0 +1,21 @@
+# Spec Kit and AI Development Tools (DO NOT COMMIT)
+.specify/
+.github/
+docs/
+specs/
+spec-kit/
+.spec/
+*.spec.md
+**/plan.md
+**/tasks.md
+**/research.md
+**/quickstart.md
+**/data-model.md
+**/checklists/
+**/contracts/
+**/copilot-instructions.md
+**/.github/prompts/
+**/speckit*.md
+
+# Nested ecommerce-shop .gitignore
+ecommerce-shop/.gitignore
