@@ -16,10 +16,16 @@ export function CatalogPage() {
   // Fetch categories
   const { data: categories, isLoading: categoriesLoading, error: categoriesError } = useCategories();
 
-  // Initialize selectedCategoryId with first category or undefined
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | undefined>(() => 
-    categories?.[0]?.id
-  );
+  // Track user-selected category (null means use default first category)
+  const [userSelectedCategoryId, setUserSelectedCategoryId] = useState<string | null>(null);
+
+  // Derive the active categoryId: user selection or first category as default
+  const selectedCategoryId = userSelectedCategoryId ?? categories?.[0]?.id;
+
+  // Handler for category selection
+  const handleCategorySelect = (categoryId: string) => {
+    setUserSelectedCategoryId(categoryId);
+  };
 
   // Fetch products for selected category
   const { data: products, isLoading: productsLoading, error: productsError } = useProducts(selectedCategoryId);
@@ -103,7 +109,7 @@ export function CatalogPage() {
         <CategoryFilter
           categories={categories}
           selectedId={selectedCategoryId}
-          onSelect={setSelectedCategoryId}
+          onSelect={handleCategorySelect}
         />
       ) : null}
 
